@@ -1,0 +1,140 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
+using MobileStockCaptureApplicationInventory;
+namespace MobileStockCaptureApplication
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+       
+               
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            // Validate and parse MobileCode
+            if (!int.TryParse(txtCode.Text, out int mobileCode))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Code.";
+                return;
+            }
+
+            // Validate make to only allow letters and non-empty
+            string make = txtMake.Text;
+            if (string.IsNullOrWhiteSpace(make) || !make.All(char.IsLetter))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Make.";
+                return;
+            }
+
+            // Validate quantity
+            if (!int.TryParse(txtQuantity.Text, out int quantity))
+            {
+                lblOutput.Text = "Please enter a valid Quantity.";
+                return;
+            }
+
+            // Insert record into tblMobilePhones
+            lblOutput.Text = "Record Added";
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            // When the btnDelete button is clicked, the program should delete the record whose MobileCode is typed in the txtCode text field and display the message “Record Found” in the lblOutput; or “Record NOT Found” if the record is not found.
+            // Validate and parse MobileCode
+            if (!int.TryParse(txtCode.Text, out int mobileCode))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Code.";
+                return;
+            }
+
+            // Validate make to only allow letters and non-empty
+            string make = txtMake.Text;
+            if (string.IsNullOrWhiteSpace(make) || !make.All(char.IsLetter))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Make.";
+                return;
+            }
+
+            // Validate quantity
+            if (!int.TryParse(txtQuantity.Text, out int quantity))
+            {
+                lblOutput.Text = "Please enter a valid Quantity.";
+                return;
+            }
+            else
+            {
+                if (quantity < 0)
+                {
+                    lblOutput.Text = "Quantity cannot be negative.";
+                    return;
+                } else {
+                    //Quantity must not be greater than inventory quantity
+                    if (quantity > inventoryQuantity) {
+                        lblOutput.Text = "Quantity exceeds inventory.";
+                        return;
+                    }
+                }
+
+                // Insert record into tblMobilePhones
+                // (Implementation for database insertion would go here)
+
+                lblOutput.Text = "Deleted from Inventory";
+        }
+
+        private void btnFind_Click(object sender, EventArgs e)
+        {
+            // When the btnFind is clicked, the program should find the record whose MobileCode is typed in the txtCode text field and display the message “Record Found” in the lblOutput; or “Record NOT Found” if the record is not found.
+            if (!int.TryParse(txtCode.Text, out int mobileCode))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Code.";
+                return;
+            }
+
+            // Validate make to only allow letters and non-empty
+            string make = txtMake.Text;
+            if (string.IsNullOrWhiteSpace(make) || !make.All(char.IsLetter))
+            {
+                lblOutput.Text = "Please enter a valid Mobile Make.";
+                return;
+            }
+
+            // Validate quantity
+            if (!int.TryParse(txtQuantity.Text, out int quantity))
+            {
+                lblOutput.Text = "Please enter a valid Quantity.";
+                return;
+            }
+            else
+            {
+                if (quantity < 0)
+                {
+                    lblOutput.Text = "Quantity cannot be negative.";
+                    return;
+                }
+                else
+                {
+                    //Quantity must not be greater than inventory quantity
+                    if (quantity > inventoryQuantity)
+                    {
+                        lblOutput.Text = "Quantity exceeds inventory.";
+                        return;
+                    }
+                }
+                // Find record in tblMobilePhones
+                // (Implementation for database search would go here)
+
+                lblOutput.Text = "Record Found";
+        }
+    }
+}
